@@ -1,0 +1,15 @@
+{
+  "name": "dotexplorer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Lightweight Windows file explorer with Nothing / Dot Matrix aesthetic built with Tauri v2 and Rust",
+  "license": "MIT",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

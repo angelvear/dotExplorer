@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="theme-color-meta" name="theme-color" content="#0A0A0B" />
+  <title>DotExplorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Custom Frameless Title Bar -->
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="titlebar-brand" data-tauri-drag-region>
+        <span class="led-dot" aria-hidden="true"></span>
+        <span class="brand-name" translate="no">DOT // EXPLORER</span>
+        <span class="env-badge" id="env-badge" translate="no">TAURI V2</span>
+      </div>
+
+      <div class="titlebar-controls">
+        <button id="btn-theme" type="button" class="icon-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">☀</button>
+        <button id="btn-min" type="button" class="icon-btn" title="Minimizar" aria-label="Minimizar">─</button>
+        <button id="btn-max" type="button" class="icon-btn" title="Maximizar o restaurar" aria-label="Maximizar">□</button>
+        <button id="btn-close" type="button" class="icon-btn icon-btn-close" title="Cerrar" aria-label="Cerrar">✕</button>
+      </div>
+    </header>
+
+    <!-- Navigation & Path Bar -->
+    <div class="nav-strip">
+      <div class="nav-arrows">
+        <button id="btn-back" type="button" class="btn-square" title="Atrás (Alt+←)" aria-label="Atrás" disabled>←</button>
+        <button id="btn-forward" type="button" class="btn-square" title="Adelante (Alt+→)" aria-label="Adelante" disabled>→</button>
+        <button id="btn-up" type="button" class="btn-square" title="Subir nivel (Backspace)" aria-label="Subir nivel" disabled>↑</button>
+        <button id="btn-refresh" type="button" class="btn-square" title="Actualizar (F5)" aria-label="Actualizar">↻</button>
+      </div>
+
+      <div class="path-box" id="path-box">
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Ruta actual"></nav>
+        <input
+          id="path-input"
+          type="text"
+          class="path-input"
+          spellcheck="false"
+          autocomplete="off"
+          aria-label="Escribir ruta"
+          hidden
+        />
+        <button id="btn-edit-path" type="button" class="path-edit-btn" title="Editar ruta" aria-label="Editar ruta">/</button>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="Buscar en esta carpeta…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Buscar archivos en esta carpeta"
+        />
+      </div>
+    </div>
+
+    <!-- Main 3-Pane Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar -->
+      <aside class="sidebar" aria-label="Accesos rápidos y unidades">
+        <div class="sidebar-group">
+          <p class="sidebar-heading">ACCESO RÁPIDO</p>
+          <div id="places-list" class="sidebar-list"></div>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-heading">UNIDADES</p>
+          <div id="drives-list" class="sidebar-list"></div>
+        </div>
+      </aside>
+
+      <!-- Center File Area -->
+      <main class="main-pane">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <button id="btn-new-folder" type="button" class="btn btn-primary" title="Nueva carpeta (Ctrl+Shift+N)">+ Nueva carpeta</button>
+            <button id="btn-open" type="button" class="btn btn-secondary" disabled>Abrir</button>
+            <button id="btn-rename" type="button" class="btn btn-secondary" title="Renombrar (F2)" disabled>Renombrar</button>
+            <button id="btn-trash" type="button" class="btn btn-danger" title="Enviar a la Papelera (Supr)" disabled>Papelera</button>
+            <button id="btn-reveal" type="button" class="btn btn-ghost" disabled>Explorer ↗</button>
+          </div>
+
+          <div class="toolbar-right">
+            <select id="sort-select" class="select-control" aria-label="Ordenar por">
+              <option value="name">Orden: Nombre</option>
+              <option value="size">Orden: Tamaño</option>
+              <option value="ext">Orden: Tipo</option>
+              <option value="date">Orden: Fecha</option>
+            </select>
+            <button id="btn-hidden" type="button" class="btn btn-ghost" aria-pressed="false" title="Mostrar archivos ocultos">Ocultos</button>
+            <div class="view-switch" role="group" aria-label="Modo de vista">
+              <button id="btn-view-list" type="button" class="view-btn is-active" aria-pressed="true" title="Vista lista">≡</button>
+              <button id="btn-view-grid" type="button" class="view-btn" aria-pressed="false" title="Vista cuadrícula">⊞</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="file-container" class="file-container" tabindex="0"></div>
+      </main>
+
+      <!-- Right Inspector Drawer -->
+      <aside class="inspector" id="inspector" aria-label="Detalles del elemento">
+        <p class="sidebar-heading">INSPECTOR</p>
+        <div id="inspector-content" class="inspector-content"></div>
+      </aside>
+    </div>
+
+    <!-- Bottom Telemetry Bar -->
+    <footer class="statusbar">
+      <div class="status-left">
+        <span class="status-led" id="status-led" aria-hidden="true"></span>
+        <span id="status-text">Listo</span>
+      </div>
+      <div class="status-right">
+        <span id="status-count">0 elementos</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="status-selected">0 seleccionados</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Action Modal (New Folder / Rename / Confirm Trash) -->
+  <dialog id="action-dialog" class="modal" aria-labelledby="dialog-title">
+    <form id="dialog-form" method="dialog" class="modal-form">
+      <div class="modal-head">
+        <h2 id="dialog-title" class="modal-title">Acción</h2>
+        <button id="dialog-close" type="button" class="icon-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <p id="dialog-message" class="modal-message"></p>
+      <input id="dialog-input" type="text" class="modal-input" autocomplete="off" spellcheck="false" />
+      <p id="dialog-error" class="modal-error" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button id="dialog-cancel" type="button" class="btn btn-secondary">Cancelar</button>
+        <button id="dialog-confirm" type="submit" class="btn btn-primary">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
