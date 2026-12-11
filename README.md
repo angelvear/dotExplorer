@@ -1,35 +1,37 @@
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
 # DotExplorer
 
-Explorador de archivos ligero para Windows con estética **Nothing / Dot Matrix**, construido con **Tauri v2**, **Rust** y frontend sin bundler (**HTML / CSS / Vanilla JS**).
+Lightweight Windows file explorer with a **Nothing / Dot Matrix** aesthetic, built with **Tauri v2**, **Rust**, and a zero-bundler frontend (**HTML / CSS / Vanilla JS**).
 
-## Características
+## Features
 
-- **Estética Dot Matrix + Nothing OS**: tipografía `Doto` en cabeceras, `Space Grotesk` para nombres y `JetBrains Mono` para tamaños, rutas y fechas, con modo **Oscuro / Claro** instantáneo y esquinas redondeadas limpias (`8–10 px`).
-- **Navegación nativa ultrarrápida en Rust**:
-  - Acceso rápido a carpetas de usuario (Escritorio, Descargas, Documentos, Imágenes, Música, Vídeos) y detección automática de unidades de Windows (`C:\`, `D:\`, etc.).
-  - Historial de navegación (**Atrás**, **Adelante**, **Subir nivel**) y barra de **breadcrumbs** clicable o editable.
-  - Búsqueda instantánea, ordenación por nombre/tamaño/tipo/fecha y vistas **Lista** y **Cuadrícula**.
-- **Operaciones seguras sobre el sistema de archivos**:
-  - Abrir archivos con la aplicación predeterminada de Windows y opción **Mostrar en Explorer**.
-  - Crear carpetas, renombrar elementos y **enviar a la Papelera de Reciclaje de Windows** (sin borrado permanente accidental).
-  - Panel lateral de inspección de metadatos y atajos de teclado (`Alt+←`, `Alt+→`, `Backspace`, `Enter`, `F2`, `Supr`, `Ctrl+Shift+N`, `Ctrl+F`, `F5`).
-- **Modo preview en navegador**: si abres `src/index.html` directamente en el navegador sin compilar, funciona con un sistema de archivos de ejemplo interactivo.
+- **Dot Matrix + Nothing OS aesthetic**: `Doto` display typography for headings, `Space Grotesk` for crisp file names, and `JetBrains Mono` for sizes, paths, and timestamps, with instant **Dark / Light** theme switching and soft rounded corners (`8–10 px`).
+- **Fast native Rust navigation**:
+  - Quick Access to user folders (Desktop, Downloads, Documents, Pictures, Music, Videos) and automatic Windows drive detection (`C:\`, `D:\`, etc.).
+  - Navigation history (**Back**, **Forward**, **Up**) and clickable or editable **breadcrumb** path bar.
+  - Instant search, sorting by name/size/type/date, and **List** or **Grid** view modes.
+- **Safe filesystem operations**:
+  - Open files with the default Windows application and **Reveal in Explorer** (`explorer /select`).
+  - Create folders, rename items, and move selected items safely to the **Windows Recycle Bin** (no accidental permanent deletion).
+  - Right-hand metadata **Inspector** panel and keyboard shortcuts (`Alt+←`, `Alt+→`, `Backspace`, `Enter`, `F2`, `Delete`, `Ctrl+Shift+N`, `Ctrl+F`, `F5`).
+- **Browser preview mode**: opening `src/index.html` directly in a browser without compiling launches an interactive demo filesystem so you can preview the full UI immediately.
 
-## Requisitos (Windows)
+## Requirements (Windows)
 
 1. **Rust** (`stable-msvc`): <https://rustup.rs>
-2. **Microsoft C++ Build Tools** (carga *"Desarrollo para el escritorio con C++"*).
+2. **Microsoft C++ Build Tools** (*"Desktop development with C++"* workload).
 3. **Node.js 18+**.
-4. **WebView2** (incluido en Windows 10/11).
+4. **WebView2** (pre-installed on Windows 10/11).
 
-## Desarrollo y compilación
+## Development & Build
 
 ```powershell
 npm install
-npm run dev     # Ejecuta DotExplorer en modo desarrollo
-npm run build   # Genera instaladores .exe (NSIS) y .msi en src-tauri/target/release/bundle/
+npm run dev     # Run DotExplorer in development mode
+npm run build   # Build .exe (NSIS) and .msi installers in src-tauri/target/release/bundle/
 ```
 
-## Releases automáticas
+## Automated Releases
 
-Cada etiqueta `v*` (por ejemplo `v0.1.0`) dispara `.github/workflows/release.yml`, compila en Windows y publica los instaladores `.exe` y `.msi` en GitHub Releases.
+Every `v*` tag (e.g. `v0.1.0`) triggers `.github/workflows/release.yml`, compiling on Windows and publishing `.exe` and `.msi` installers to GitHub Releases.
